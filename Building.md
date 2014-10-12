@@ -28,7 +28,11 @@ libfole-<version>
 ```
 
 ## Git
-To retrieve the source from the git repository make sure to install: git, aclocal, autoconf, automake, autopoint, gettextize and libtoolize.
+**Note that the git repository holds the development version of the source code.**
+
+**If you are not developing it is recommended that you download a source package instead.**
+
+To retrieve the source from the git repository make sure to install: git, aclocal, autoconf, automake, autopoint, gettextize, libtoolize and pkg-config.
 
 To download and prepare the source for building run:
 ```
@@ -38,7 +42,14 @@ cd libfole/
 ./autogen.sh
 ```
 
-**Note that the source from the git repository will not work without synchronizing the library dependencies "./synclibs.sh" and having the autotools generate the necessary files "./autogen.sh".**
+The source from the git repository will not work without synchronizing the library dependencies "./synclibs.sh" and having the autotools generate the necessary files "./autogen.sh".
+
+### Mac OS X
+On Mac OS X the XCode command line tools no longer provide the autotools you can obtain them e.g. via [MacPorts](https://www.macports.org/).
+Install the following packages:
+```
+sudo port install autoconf automake gettext libtool pkgconfig
+```
 
 # Using GNU Compiler Collection (GCC)
 
@@ -67,16 +78,6 @@ On Linux make sure libfole.so is in the library cache. Normally it suffices to r
 sudo ldconfig
 ```
 
-## Verbose and debug output
-To troubleshoot issues or for low-level format analysis libfole supports verbose and debug output.
-
-To enable verbose and debug output support add --enable-verbose-output and --enable-debug-output to configure, e.g.
-```
-./configure --enable-verbose-output --enable-debug-output
-```
-
-This will generate vast amounts of debug information on stderr when the tools are run with -v.
-
 ## Static library
 To make a static library add --enable-shared=no to configure, .e.g:
 ```
@@ -93,6 +94,7 @@ If you want to use Cygwin to build libfole make sure to have the following packa
 * libiconv
 * libtool
 * make
+* pkg-config
 
 
 After following the GNU Compiler Collection (GCC) build instructions you should end up with the following DLL:
@@ -103,14 +105,13 @@ libfole/.libs/cygfole-0.dll
 
 ### Using the DLL
 Make sure you use define LIBFOLE_DLL_IMPORT before including <libfole.h>.
-* **TODO describe dependencies**
+
+To be able to use the DLL on other systems than the build system you'll also need to provide:
+* cygwin1.dll
 
 ## Mac OS X
 ### Universal binary
 With XCode you can build a Mac OS X universal binary to run on multiple architectures. The supported architectures and exact command differs per version of Mac OS X.
-
-### libtoolize
-If you find that libtoolize is missing use glibtoolize instead.
 
 #### Mac OS X 10.4
 E.g. on Mac OS X 10.4 to build an PPC and Intel 32-bit multi binary, run the following commands:
@@ -141,6 +142,9 @@ LDFLAGS="-Wl,-syslibroot,/Applications/Xcode.app/Contents/Developer/Platforms/Ma
 make
 make install
 ```
+
+### libtoolize
+If you find that libtoolize is missing use glibtoolize instead.
 
 ## Sun Solaris
 To build libfole on Sun Solaris make sure that /usr/ccs/bin and /usr/sfw/bin are defined in the PATH environment variable.
@@ -249,7 +253,8 @@ make
 ## Using the DLL
 Make sure you use define LIBFOLE_DLL_IMPORT before including <libfole.h>.
 
-* **TODO describe dependencies**
+To be able to use the DLL on other systems than the build system you'll also need to provide:
+* libgcc_s_dw2-1.dll (or equivalent)
 
 ## Troubleshooting
 While running make I get an error similar to the following:
@@ -274,20 +279,6 @@ Also see the section: Microsoft Visual Studio 2010 express and 64-bit compilatio
 Note that if you want to build libfole from source checked out of git with Visual Studio make sure the autotools are able to make a distribution package of libfole before trying to build it.
 You can create distribution package by running: "make dist".
 
-
-## Verbose and debug output
-To troubleshoot issues or for low-level format analysis libfole supports verbose and debug output.
-
-To enable verbose and debug output support edit:
-```
-common\config_winapi.h
-```
-
-Add the following definitions:
-```
-#define HAVE_VERBOSE_OUTPUT     1
-#define HAVE_DEBUG_OUTPUT       1
-```
 
 ## Building
 Open the file:
@@ -325,7 +316,8 @@ msbuild msvscpp\libfole.sln /p:Configuration=Release;Platform=Win32
 ## Using the DLL
 Make sure you use define LIBFOLE_DLL_IMPORT before including <libfole.h>.
 
-On other systems than the build system you'll also need to install the Visual Studio Redistributable package for the DLL to run.
+To be able to use the DLL on other systems than the build system you'll also need to provide:
+* the Microsoft Visual C++ Run-Time DLL (part of the Visual C++ Redistributable package)
 
 ## 64-bit with Microsoft Visual Studio express
 To build a 64-bit version of libfole with Microsoft Visual Studio
@@ -374,6 +366,8 @@ To build libfole using the Debian package tools make sure you have the following
 ```
 sudo apt-get install build-essential debhelper fakeroot autotools-dev []
 ```
+
+If you downloaded the source using git make sure to run ./configure at least once to generate the dpkg packaging files.
 
 To build the Debian packages change into the source directory and run:
 ```
