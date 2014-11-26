@@ -6,5 +6,5 @@ Project information:
 
 For more information see:
 * [How to build from source](https://github.com/libyal/libfole/wiki/Building)
-* [Downloads](https://googledrive.com/host/0B3fBvzttpiiSaDZmMHFNNDgtNDA/)
+* [Downloads](https://github.com/libyal/libfole/releases)
 
