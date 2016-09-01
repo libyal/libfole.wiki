@@ -110,6 +110,16 @@ On Linux make sure libfole.so is in the library cache. Normally it suffices to r
 sudo ldconfig
 ```
 
+## Verbose and debug output
+To troubleshoot issues or for low-level format analysis libfole supports verbose and debug output.
+
+To enable verbose and debug output support add --enable-verbose-output and --enable-debug-output to configure, e.g.
+```
+./configure --enable-verbose-output --enable-debug-output
+```
+
+This will generate vast amounts of debug information on stderr when the tools are run with -v.
+
 ## Static library
 To make a static library add --enable-shared=no to configure, .e.g:
 ```
@@ -314,6 +324,20 @@ Also see the section: Microsoft Visual Studio 2010 express and 64-bit compilatio
 Note that if you want to build libfole from source checked out of git with Visual Studio make sure the autotools are able to make a distribution package of libfole before trying to build it.
 You can create distribution package by running: "make dist".
 
+
+## Verbose and debug output
+To troubleshoot issues or for low-level format analysis libfole supports verbose and debug output.
+
+To enable verbose and debug output support edit:
+```
+common\config_winapi.h
+```
+
+Add the following definitions:
+```
+#define HAVE_VERBOSE_OUTPUT     1
+#define HAVE_DEBUG_OUTPUT       1
+```
 
 ## Building
 Open the file:
